@@ -76,7 +76,9 @@ uses_stack_context() {
 rocm_content_keys() {
   local src="$1" stack_key runtime_key
   stack_key="$( { echo "layers: zstd-3, mtimes kept"
-           git -C "$src" ls-tree HEAD -- docker/Dockerfile.rocm_base tools/vllm-rocm/therock_wheels.py
+           git -C "$src" ls-tree HEAD -- docker/Dockerfile.rocm_base \
+             tools/vllm-rocm/amdsmi/amdsmi_wrapper.patch tools/vllm-rocm/amdsmi/pyproject.toml \
+             tools/vllm-rocm/therock_wheels.py
          } | sha256sum | cut -c1-16)"
   runtime_key="$( { echo "$stack_key"
            sed '/^# ==== per-commit stages/q' "${src}/docker/Dockerfile.rocm"
